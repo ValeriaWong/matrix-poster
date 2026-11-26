@@ -103,7 +103,7 @@
     }
    ],
    "status": "draft-ready",
-   "status_note": "ADP 第 2 篇候选；A2A/MCP 已真跑，消融已做",
+   "status_note": "Allen 2026-11-26 定：ADP 第 2 篇用这篇；A2A/MCP 已真跑，消融已做；环境核查稿先放着",
    "title": "GPU 队列怎么用 A2A 和 MCP 管算力：设计加一次真实回放",
    "tags_by_platform": {
     "modelscope": {
@@ -840,7 +840,7 @@
   }
  ],
  "updated": "2026-11-26T14:21:14+08:00",
- "version": "1.2.2",
+ "version": "1.2.3",
  "tag_rule": {
   "rule": "标签按（文章 × 平台）定（Allen 2026-11-26 定：以后说“可以发了”= 一键矩阵全平台发，前提是每篇在不同平台加该平台参加活动的标签）。每篇文章的 tags_by_platform 覆盖全部 13 个平台：有适用活动的给活动标签，没有的写明确的空列表 + 原因。prepare_post 优先用该文章在该平台的覆盖标签；没有覆盖条目时才沿用平台默认标签，并必须打警告。绝不悄悄沿用平台默认标签——串聊（一）不是 AMD 实践稿，在 ModelScope 绝不能挂“AMD GPU激励计划”。",
   "set_by": "Allen 2026-11-26 14:18",
