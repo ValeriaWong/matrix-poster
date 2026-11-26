@@ -7,7 +7,7 @@ prepare_post(modelscope, mip-gaussian-v2): title='mip-gaussian-l1c 移植 ROCm �
 prepare_post(infoq, mip-gaussian-v2): title='mip-gaussian-l1c 移植 ROCm 详解（一）' tags=['月更'] deadline=2026-11-30 warnings=['PLATFORM NOT READY (waiting-approval): 创作者申请 2026-11-25 13:32 已交，审核中，结果发站内信；14:50 查过站内信还是空的，文章未发']
 prepare_post(modelscope, adp3-model-api): {'error': 'article not ready: 不能发：6 个实测 TODO 没跑完（需真实 API 调用结果），数字一个不能编', 'article': 'adp3-model-api', 'status': 'draft-todo', 'hint': 'pass allow_unfinished=true to get the payload anyway; the TODO warning stays attached'}
 prepare_post(modelscope, adp3-model-api, allow_unfinished): warnings=['UNFINISHED: 不能发：6 个实测 TODO 没跑完（需真实 API 调用结果），数字一个不能编', 'EDITOR URL NOT VERIFIED: 发帖入口在站内（社区 → 开发者实践 → 发布）；编辑器直链未核实'] body_chars=7569
-prepare_post(modelscope, adp2b-cross-chat): tags=[] source=override reason=不是 AMD 实践稿，绝不能挂“AMD GPU激励计划”标签；ModelScope 普通帖是否必填话题标签未核实，发布时在编辑器里按内容现选，矩阵里不编一个
+prepare_post(modelscope, adp2b-cross-chat): tags=[] source=override reason=不是 AMD 实践稿，绝不能挂“AMD GPU激励计划”标签；已核实：ModelScope 发布表单里专题和标签均为非必填，2026-11-26 14:48 发布时均留空，未挂任何标签
 prepare_post(infoq, adp2b-cross-chat): tags=['月更']
 prepare_post(modelscope, adp2-gpu-queue): tags=['AMD GPU激励计划']
 prepare_post(csdn, adp2b-cross-chat): tags=[] warnings=['PLATFORM NOT READY (blocked): 卡住：两边都打不开编辑器，按 Allen 说的先等着']

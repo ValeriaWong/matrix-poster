@@ -221,8 +221,8 @@
      "status": "in-hosting"
     }
    ],
-   "status": "published-juejin",
-   "status_note": "已发掘金 2026-11-26 13:36，8 张图全部正常显示，文章页显示“审核中”（掘金新文章正常待审状态）",
+   "status": "published-juejin-modelscope",
+   "status_note": "已发掘金 2026-11-26 13:36，8 张图全部正常显示，文章页显示“审核中”（掘金新文章正常待审状态）；已发 ModelScope 2026-11-26 14:48，普通帖未挂任何话题/标签，8 张图站内上传后全部正常显示",
    "published": [
     {
      "platform": "juejin",
@@ -230,13 +230,20 @@
      "status": "reviewing",
      "status_note": "文章页显示“审核中”（掘金新文章正常待审状态）；发布任务已在浏览器里逐张核实 8 张图都显示",
      "published_at": "2026-11-26 13:36"
+    },
+    {
+     "platform": "modelscope",
+     "url": "https://modelscope.cn/posts/438946",
+     "status": "published",
+     "status_note": "普通开发者实践帖，未挂任何专题/标签；jsDelivr 外链图在编辑器里全破图，已逐张站内上传替换；编辑器曾把参考资料实战条目自动重排为 5-8，已逐条改回 8-11",
+     "published_at": "2026-11-26 14:48"
     }
    ],
    "title": "串聊是怎么发生的：agent第一视角的真实回放（一）",
    "tags_by_platform": {
     "modelscope": {
      "tags": [],
-     "reason": "不是 AMD 实践稿，绝不能挂“AMD GPU激励计划”标签；ModelScope 普通帖是否必填话题标签未核实，发布时在编辑器里按内容现选，矩阵里不编一个"
+     "reason": "不是 AMD 实践稿，绝不能挂“AMD GPU激励计划”标签；已核实：ModelScope 发布表单里专题和标签均为非必填，2026-11-26 14:48 发布时均留空，未挂任何标签"
     },
     "juejin": {
      "tags": [
@@ -833,7 +840,7 @@
   }
  ],
  "updated": "2026-11-26T14:21:14+08:00",
- "version": "1.2.0",
+ "version": "1.2.1",
  "tag_rule": {
   "rule": "标签按（文章 × 平台）定（Allen 2026-11-26 定：以后说“可以发了”= 一键矩阵全平台发，前提是每篇在不同平台加该平台参加活动的标签）。每篇文章的 tags_by_platform 覆盖全部 13 个平台：有适用活动的给活动标签，没有的写明确的空列表 + 原因。prepare_post 优先用该文章在该平台的覆盖标签；没有覆盖条目时才沿用平台默认标签，并必须打警告。绝不悄悄沿用平台默认标签——串聊（一）不是 AMD 实践稿，在 ModelScope 绝不能挂“AMD GPU激励计划”。",
   "set_by": "Allen 2026-11-26 14:18",
