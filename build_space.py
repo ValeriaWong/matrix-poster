@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build space.html for the one-click posting matrix Space.
 
-Reads matrix.json (single source of truth) + the five article draft
+Reads matrix.json (single source of truth) + the six article draft
 files and emits a self-contained HTML page with the data embedded.
 Re-run after editing matrix.json or any draft.
 Run:  python3 build_space.py   (writes space.html next to this script)
@@ -123,7 +123,8 @@ function fallbackCopy(t){
 function render(){
   const a = currentArticle();
   const st = imgStats(a);
-  document.getElementById('article-note').textContent = '状态：' + a.status_note + ' ｜ 草稿文件：' + a.file + (st.total ? ' ｜ 配图 ' + st.total + ' 张（已进图床 ' + st.hosted.length + ' 张，走 jsDelivr；待上传 ' + st.pending.length + ' 张' + (st.external.length ? '；站外引用 ' + st.external.length + ' 张' : '') + '）' : ' ｜ 无配图');
+  const tagged = DATA.platforms.filter(function(p){ const ov=(a.tags_by_platform||{})[p.id]; return ov && ov.tags && ov.tags.length; }).length;
+  document.getElementById('article-note').textContent = '状态：' + a.status_note + ' ｜ 草稿文件：' + a.file + (st.total ? ' ｜ 配图 ' + st.total + ' 张（已进图床 ' + st.hosted.length + ' 张，走 jsDelivr；待上传 ' + st.pending.length + ' 张' + (st.external.length ? '；站外引用 ' + st.external.length + ' 张' : '') + '）' : ' ｜ 无配图') + ' ｜ 标签按文章 × 平台定：' + tagged + ' 个平台有活动标签，其余为空（原因见各格）';
   [['grid', 'main'], ['grid2', 'second']].forEach(function(pair){
     const el = document.getElementById(pair[0]);
     el.innerHTML = '';
@@ -136,7 +137,12 @@ function render(){
       const act = p.activity_url ? '<a href="' + p.activity_url + '" target="_blank" rel="noopener">' + esc(p.activity) + '</a>' : esc(p.activity || '无活动');
       const dl = p.deadline ? p.deadline : '无';
       const reward = esc(p.reward || '无');
-      const tags = (p.tags && p.tags.length) ? esc(p.tags.join('、')) : '无';
+      // Tags are per (article x platform): the article's override first,
+      // platform default only when the article has no override entry.
+      const ov = (a.tags_by_platform || {})[p.id];
+      const rtags = ov ? (ov.tags || []) : (p.tags || []);
+      const tagText = rtags.length ? esc(rtags.join('、')) : '无';
+      const tagWhy = ov ? esc(ov.reason || '') : '无该文章 × 平台的覆盖标签，沿用平台默认——发之前请核对';
       const warn = a.status === 'draft-todo' ? '<p class="warn">这篇稿子还没做完：' + esc(a.status_note) + '，现在发只能当草稿存着，不能当成品发。</p>' : '';
       const blocked = (p.status === 'blocked' || p.status === 'waiting-approval') ? '<p class="warn">' + esc(p.status_note) + '</p>' : '';
       const imgLine = st.total ? '<p style="font-size:12px;margin:0 0 10px">配图：' + st.hosted.length + ' 张已进图床（jsDelivr）' + (st.pending.length ? '，' + st.pending.length + ' 张待上传——先传图床再发' : '，全部已进图床') + '</p>' : '';
@@ -144,7 +150,7 @@ function render(){
         '<dl><dt>活动</dt><dd>' + act + '</dd>' +
         '<dt>截止</dt><dd>' + esc(dl) + (p.deadline_note ? '（' + esc(p.deadline_note) + '）' : '') + '</dd>' +
         '<dt>奖励</dt><dd>' + reward + '</dd>' +
-        '<dt>标签</dt><dd>' + tags + (p.category ? ' ｜ 分类：' + esc(p.category) : '') + '</dd>' +
+        '<dt>标签</dt><dd>' + tagText + '（' + tagWhy + '）' + (p.category ? ' ｜ 分类：' + esc(p.category) : '') + '</dd>' +
         '<dt>账号</dt><dd>' + esc(p.account || '待定') + '</dd>' + pub + '</dl>' +
         '<p style="font-size:12px;color:#888;margin:0 0 10px">' + esc(p.editor_note || '') + '</p>' +
         imgLine +
@@ -163,7 +169,7 @@ function render(){
           const k = btn.dataset.k;
           if (k === 'title') copyText(a.title, btn);
           else if (k === 'body') copyText(a.body, btn);
-          else if (k === 'tags') copyText((p.tags||[]).join(' '), btn);
+          else if (k === 'tags') copyText(rtags.join(' '), btn);
           else if (k === 'images') copyText(st.hosted.map(function(im){ return im.cdn_url; }).join('\n'), btn);
           else if (k === 'view') {
             const pay = cell.querySelector('.payload');

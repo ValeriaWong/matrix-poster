@@ -9,7 +9,10 @@ in-process. Calls, in order: initialize, tools/list, then:
   prepare_post(infoq, mip-gaussian-v2),
   prepare_post(modelscope, adp3-model-api)  -> expect refusal (draft-todo),
   prepare_post(modelscope, adp3-model-api, allow_unfinished=true),
-  post_status(csdn), post_status(infoq).
+  prepare_post(modelscope, adp2b-cross-chat)  -> tags must be [] (never ADP),
+  prepare_post(juejin, adp2b-cross-chat),
+  prepare_post(juejin, adp2b-cross-chat-part2, allow_unfinished=true),
+  post_status(csdn), post_status(infoq), post_status(juejin).
 Saves a human-readable log to mcp-smoke-log.txt next to this script.
 Run:  <harness venv python> smoke_test_client.py
 """
@@ -80,6 +83,11 @@ async def main():
                 % (len(arts["articles"]),
                    [a["id"] for a in arts["articles"]]))
             assert len(arts["articles"]) == 6  # 5 + cross-chat part2 (二）
+            # Tag rule: every article must cover all 13 platforms in
+            # tags_by_platform — no silent fallback to platform defaults.
+            plat_ids = {p["id"] for p in plats["platforms"]}
+            for a in arts["articles"]:
+                assert set((a.get("tags_by_platform") or {}).keys()) == plat_ids, a["id"]
 
             r = await call("prepare_post",
                 {"platform": "modelscope", "article": "mip-gaussian-v2"})
@@ -90,13 +98,15 @@ async def main():
                    p["editor_url"], p["warnings"]))
             assert p["title"] == "mip-gaussian-l1c 移植 ROCm 详解（一）"
             assert p["tags"] == ["AMD GPU激励计划"]
+            assert p["tags_source"] == "override"
             assert p["body_markdown"].startswith("# mip-gaussian-l1c")
             assert p["body_chars"] == len(p["body_markdown"]) > 8000
-            # Images: the 2 macaron figures are not in the hosting repo yet.
-            assert p["image_cdn_urls"] == []
-            assert p["images_pending_upload"] == ["compare-chart-macaron.png", "workflow-macaron.png"]
-            assert any("IMAGE NOT IN HOSTING" in w for w in p["warnings"])
-            assert any("compare-chart-macaron.png" in w for w in p["warnings"])
+            # Images: the 2 macaron figures are now in the hosting repo.
+            assert p["image_cdn_urls"] == [
+                "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/compare-chart-macaron.png",
+                "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/workflow-macaron.png"]
+            assert p["images_pending_upload"] == []
+            assert not any("IMAGE NOT IN HOSTING" in w for w in p["warnings"])
 
             r = await call("prepare_post",
                 {"platform": "infoq", "article": "mip-gaussian-v2"})
@@ -121,6 +131,52 @@ async def main():
             log("prepare_post(modelscope, adp3-model-api, allow_unfinished): "
                 "warnings=%s body_chars=%d" % (p4["warnings"], p4["body_chars"]))
             assert any("UNFINISHED" in w for w in p4["warnings"])
+            assert p4["tags"] == ["AMD GPU激励计划"]
+            assert p4["tags_source"] == "override"
+
+            # THE critical regression: the cross-chat article is NOT an AMD
+            # practice post, so on ModelScope it must never carry the ADP tag.
+            r = await call("prepare_post",
+                {"platform": "modelscope", "article": "adp2b-cross-chat"})
+            px = json.loads(text_of(r))
+            log("prepare_post(modelscope, adp2b-cross-chat): tags=%s source=%s reason=%s"
+                % (px["tags"], px["tags_source"], px["tags_reason"]))
+            assert px["tags"] == []
+            assert "AMD GPU激励计划" not in px["tags"]
+            assert px["tags_source"] == "override"
+            assert "AMD" in px["tags_reason"] or "实践" in px["tags_reason"]
+
+            r = await call("prepare_post",
+                {"platform": "infoq", "article": "adp2b-cross-chat"})
+            pi = json.loads(text_of(r))
+            log("prepare_post(infoq, adp2b-cross-chat): tags=%s" % pi["tags"])
+            assert pi["tags"] == ["月更"]
+
+            r = await call("prepare_post",
+                {"platform": "modelscope", "article": "adp2-gpu-queue"})
+            pq = json.loads(text_of(r))
+            log("prepare_post(modelscope, adp2-gpu-queue): tags=%s" % pq["tags"])
+            assert pq["tags"] == ["AMD GPU激励计划"]
+            assert pq["tags_source"] == "override"
+
+            # Empty override on a blocked platform: payload still resolves
+            # tags to [], it does not fall back to the CSDN default tags.
+            r = await call("prepare_post",
+                {"platform": "csdn", "article": "adp2b-cross-chat"})
+            pc = json.loads(text_of(r))
+            log("prepare_post(csdn, adp2b-cross-chat): tags=%s warnings=%s"
+                % (pc["tags"], pc["warnings"]))
+            assert pc["tags"] == []
+            assert pc["tags_source"] == "override"
+            assert any("NOT READY" in w for w in pc["warnings"])
+
+            # SkillHub takes skills, not articles.
+            r = await call("prepare_post",
+                {"platform": "skillhub", "article": "mip-gaussian-v2"})
+            ps = json.loads(text_of(r))
+            log("prepare_post(skillhub, mip-gaussian-v2): tags=%s" % ps["tags"])
+            assert ps["tags"] == []
+            assert ps["tags_source"] == "override"
 
             r = await call("prepare_post",
                 {"platform": "juejin", "article": "adp2b-cross-chat"})
@@ -137,7 +193,9 @@ async def main():
                        for u in p5["image_cdn_urls"])
             assert len(p5["images_pending_upload"]) == 0
             assert not any("IMAGE NOT IN HOSTING" in w for w in p5["warnings"])
-            # Part （二） is its own article: 0 in hosting, 8 pending upload.
+            assert p5["tags"] == ["人工智能", "后端"]
+            assert p5["tags_source"] == "override"
+            # Part （二） is its own article: its 8 images are now in hosting too.
             r = await call("prepare_post",
                 {"platform": "juejin", "article": "adp2b-cross-chat-part2",
                  "allow_unfinished": True})
@@ -147,9 +205,12 @@ async def main():
                 % (p5b["title"], len(p5b["image_cdn_urls"]),
                    len(p5b["images_pending_upload"])))
             assert p5b["title"] == "串聊是怎么发生的：agent第一视角的真实回放（二）"
-            assert len(p5b["image_cdn_urls"]) == 0
-            assert len(p5b["images_pending_upload"]) == 8
-            assert any("IMAGE NOT IN HOSTING" in w for w in p5b["warnings"])
+            assert len(p5b["image_cdn_urls"]) == 8
+            assert all(u.startswith("https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/")
+                       for u in p5b["image_cdn_urls"])
+            assert len(p5b["images_pending_upload"]) == 0
+            assert not any("IMAGE NOT IN HOSTING" in w for w in p5b["warnings"])
+            assert p5b["tags"] == ["人工智能", "后端"]
             # No image address is a Muse temporary link or a local path
             # (the image_hosting rule text itself mentions muse.ai as a
             # prohibition, so check the URLs and body, not the whole payload).

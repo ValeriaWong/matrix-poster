@@ -12,6 +12,10 @@ later MCP client can prepare a post in one call:
   - prepare_post(platform, article): title + full body markdown + tags +
     category + editor URL + editor note + status warnings + the article's
     image CDN addresses (jsDelivr for images already in the hosting repo).
+    Tags are resolved per (article x platform) from the article's
+    tags_by_platform override; only a missing override falls back to
+    the platform default tags (with a warning), and an explicit empty
+    override means "no applicable activity" with its reason.
     Images not yet in the hosting repo are listed as needs-upload with an
     explicit warning — their local relative paths are never returned as
     usable addresses, and no CDN URL is invented for them. The caller
@@ -29,6 +33,18 @@ The Gitee mirror (ValeriaWong/ImageHosting) is the backup — its raw
 links display when opened directly but break inside the Juejin editor
 preview, so they are not the first choice. Never use Muse temporary
 links (muse.ai/files/...) or local relative paths as image addresses.
+
+Tags are per (article x platform) (Allen 2026-11-26: "can publish" means
+publish to every platform in the matrix, and each article must carry
+that platform's activity tag). Each article's tags_by_platform covers
+all 13 platforms: an activity tag where one applies, otherwise an
+explicit empty list + reason. prepare_post uses the article's override
+for the platform first; only when an article has NO override entry for
+a platform does it fall back to the platform default tags — and it
+warns loudly when it does. An explicit empty list is a deliberate
+decision (no applicable activity), never a silent fallback: e.g. the
+cross-chat article is NOT an AMD practice post, so on ModelScope it
+must never carry the "AMD GPU激励计划" tag.
 
 This server never logs in, never registers, never publishes, never pays.
 Run:  <venv python> mcp_server.py   (stdio transport)
@@ -103,10 +119,29 @@ def _image_info(article):
     return out
 
 
+def _tags_for(article, platform):
+    """Resolve tags for one (article x platform) pair.
+
+    Returns (tags, source, reason). Priority: the article's override in
+    tags_by_platform[platform_id] first ("override"); only when the
+    article has no override entry for this platform, fall back to the
+    platform default tags ("platform-default") — the caller must warn
+    about that fallback. An override with an empty list is deliberate
+    (no applicable activity) and carries its reason.
+    """
+    overrides = article.get("tags_by_platform") or {}
+    ov = overrides.get(platform["id"])
+    if ov is not None:
+        return (list(ov.get("tags") or []), "override",
+                ov.get("reason") or "")
+    return (list(platform.get("tags") or []), "platform-default", "")
+
+
 def tool_list_platforms():
     m = _matrix()
     return {"updated": m.get("updated"), "honest_limit": m.get("honest_limit"),
             "image_hosting": m.get("image_hosting"),
+            "tag_rule": m.get("tag_rule"),
             "platforms": m["platforms"]}
 
 
@@ -133,6 +168,12 @@ def tool_prepare_post(platform, article, allow_unfinished=False):
     hosted = [im for im in imgs if im["status"] == "in-hosting" and im["cdn_url"]]
     pending = [im for im in imgs if im["status"] == "needs-upload"]
     hosting = _matrix().get("image_hosting") or {}
+    tags, tags_source, tags_reason = _tags_for(a, p)
+    if tags_source == "platform-default":
+        warnings.append("NO TAG OVERRIDE for this article x platform — fell back "
+                        "to the platform default tags %s; verify before publishing, "
+                        "the default may be for another article (e.g. an ADP tag on "
+                        "a non-ADP post)." % (tags,))
     for im in pending:
         warnings.append("IMAGE NOT IN HOSTING (needs-upload): %s — no CDN URL yet. "
                         "Upload it to %s first, then use %s%s. "
@@ -145,7 +186,9 @@ def tool_prepare_post(platform, article, allow_unfinished=False):
             "article": a["id"], "title": a["title"],
             "body_markdown": _body(a),
             "body_chars": len(_body(a)),
-            "tags": p.get("tags") or [],
+            "tags": tags,
+            "tags_source": tags_source,
+            "tags_reason": tags_reason,
             "category": p.get("category") or "",
             "editor_url": p.get("editor_url"),
             "editor_note": p.get("editor_note") or "",

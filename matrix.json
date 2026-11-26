@@ -6,14 +6,14 @@
    "id": "mip-gaussian-v2",
    "images": [
     {
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/compare-chart-macaron.png",
      "file": "compare-chart-macaron.png",
-     "status": "needs-upload"
+     "status": "in-hosting"
     },
     {
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/workflow-macaron.png",
      "file": "workflow-macaron.png",
-     "status": "needs-upload"
+     "status": "in-hosting"
     },
     {
      "cdn_url": "https://raw.githubusercontent.com/ValeriaWong/mip-gaussian-l1c/rocm-hip-port/submodules/diff-gaussian-rasterization/tests/compare-output.svg",
@@ -23,7 +23,68 @@
    ],
    "status": "published-modelscope-juejin",
    "status_note": "已发 ModelScope 与掘金；CSDN 卡住，InfoQ 等审核",
-   "title": "mip-gaussian-l1c 移植 ROCm 详解（一）"
+   "title": "mip-gaussian-l1c 移植 ROCm 详解（一）",
+   "tags_by_platform": {
+    "modelscope": {
+     "tags": [
+      "AMD GPU激励计划"
+     ],
+     "reason": "ADP 实践稿，已发 ModelScope"
+    },
+    "juejin": {
+     "tags": [
+      "人工智能",
+      "后端"
+     ],
+     "reason": "已发布时的标签"
+    },
+    "csdn": {
+     "tags": [],
+     "reason": "无可参加的征文活动，纯发帖，不加活动标签（平台旧默认标签是内容标签，按新规矩不沿用）"
+    },
+    "infoq": {
+     "tags": [
+      "月更"
+     ],
+     "reason": "11 月更文挑战赛，截止 2026-11-30"
+    },
+    "skillhub": {
+     "tags": [],
+     "reason": "SkillHub 只收 Skill 投稿，不收文章；本矩阵只有 cuda-rocm-judge 一个 Skill，已投 PR !72"
+    },
+    "atomgit": {
+     "tags": [],
+     "reason": "要求首发，这篇已在 ModelScope/掘金发表；且 Allen 定 AtomGit 投非高斯大库"
+    },
+    "zhihu": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "oschina": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "51cto": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "tencent-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "aliyun": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "huawei-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "volcengine": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    }
+   }
   },
   {
    "bytes": 30500,
@@ -31,19 +92,80 @@
    "id": "adp2-gpu-queue",
    "images": [
     {
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/gpu-queue-board-screenshot-masked.png",
      "file": "gpu-queue-board-screenshot-masked.png",
-     "status": "needs-upload"
+     "status": "in-hosting"
     },
     {
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/g072-flow.png",
      "file": "g072-flow.png",
-     "status": "needs-upload"
+     "status": "in-hosting"
     }
    ],
    "status": "draft-ready",
    "status_note": "ADP 第 2 篇候选；A2A/MCP 已真跑，消融已做",
-   "title": "GPU 队列怎么用 A2A 和 MCP 管算力：设计加一次真实回放"
+   "title": "GPU 队列怎么用 A2A 和 MCP 管算力：设计加一次真实回放",
+   "tags_by_platform": {
+    "modelscope": {
+     "tags": [
+      "AMD GPU激励计划"
+     ],
+     "reason": "ADP 第 2 篇候选；A2A/MCP 已真跑，消融已做"
+    },
+    "juejin": {
+     "tags": [
+      "人工智能",
+      "后端"
+     ],
+     "reason": "内容是 GPU 队列/A2A/MCP 后端基建，按内容定"
+    },
+    "csdn": {
+     "tags": [],
+     "reason": "无可参加的活动，纯发帖，不加活动标签"
+    },
+    "infoq": {
+     "tags": [
+      "月更"
+     ],
+     "reason": "11 月更文挑战赛，截止 2026-11-30"
+    },
+    "skillhub": {
+     "tags": [],
+     "reason": "SkillHub 只收 Skill 投稿，不收文章；本矩阵只有 cuda-rocm-judge 一个 Skill，已投 PR !72"
+    },
+    "atomgit": {
+     "tags": [],
+     "reason": "要求首发；Allen 定 AtomGit 投非高斯大库（疑似 UniRig），不投此篇"
+    },
+    "zhihu": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "oschina": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "51cto": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "tencent-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "aliyun": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "huawei-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "volcengine": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    }
+   }
   },
   {
    "bytes": 22281,
@@ -110,7 +232,66 @@
      "published_at": "2026-11-26 13:36"
     }
    ],
-   "title": "串聊是怎么发生的：agent第一视角的真实回放（一）"
+   "title": "串聊是怎么发生的：agent第一视角的真实回放（一）",
+   "tags_by_platform": {
+    "modelscope": {
+     "tags": [],
+     "reason": "不是 AMD 实践稿，绝不能挂“AMD GPU激励计划”标签；ModelScope 普通帖是否必填话题标签未核实，发布时在编辑器里按内容现选，矩阵里不编一个"
+    },
+    "juejin": {
+     "tags": [
+      "人工智能",
+      "后端"
+     ],
+     "reason": "已发布时的标签"
+    },
+    "csdn": {
+     "tags": [],
+     "reason": "无可参加的活动，纯发帖，不加活动标签"
+    },
+    "infoq": {
+     "tags": [
+      "月更"
+     ],
+     "reason": "11 月更文挑战赛，截止 2026-11-30"
+    },
+    "skillhub": {
+     "tags": [],
+     "reason": "SkillHub 只收 Skill 投稿，不收文章；本矩阵只有 cuda-rocm-judge 一个 Skill，已投 PR !72"
+    },
+    "atomgit": {
+     "tags": [],
+     "reason": "要求首发，这篇已在掘金发表，不合首发要求"
+    },
+    "zhihu": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "oschina": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "51cto": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "tencent-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "aliyun": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "huawei-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "volcengine": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    }
+   }
   },
   {
    "bytes": 12047,
@@ -119,7 +300,68 @@
    "images": [],
    "status": "draft-todo",
    "status_note": "不能发：6 个实测 TODO 没跑完（需真实 API 调用结果），数字一个不能编",
-   "title": "AMD Model API 免费调 DeepSeek / GLM 实测"
+   "title": "AMD Model API 免费调 DeepSeek / GLM 实测",
+   "tags_by_platform": {
+    "modelscope": {
+     "tags": [
+      "AMD GPU激励计划"
+     ],
+     "reason": "ADP 稿（AMD Model API 实测）；6 个 TODO 没跑完，发之前必须先补实测"
+    },
+    "juejin": {
+     "tags": [
+      "人工智能",
+      "后端"
+     ],
+     "reason": "AMD Model API 调用实测，后端 + AI"
+    },
+    "csdn": {
+     "tags": [],
+     "reason": "无可参加的活动，纯发帖，不加活动标签"
+    },
+    "infoq": {
+     "tags": [
+      "月更"
+     ],
+     "reason": "11 月更文挑战赛，截止 2026-11-30"
+    },
+    "skillhub": {
+     "tags": [],
+     "reason": "SkillHub 只收 Skill 投稿，不收文章；本矩阵只有 cuda-rocm-judge 一个 Skill，已投 PR !72"
+    },
+    "atomgit": {
+     "tags": [],
+     "reason": "要求首发；Allen 定 AtomGit 投非高斯大库，不投此篇"
+    },
+    "zhihu": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "oschina": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "51cto": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "tencent-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "aliyun": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "huawei-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "volcengine": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    }
+   }
   },
   {
    "bytes": 19204,
@@ -128,7 +370,68 @@
    "images": [],
    "status": "draft-todo",
    "status_note": "纯笔记总结有 ADP 偏题风险；需补一次真实 ROCm 跑分（TODO 1 首选）才适合当 ADP 稿",
-   "title": "AMD AI 学院 8 门课精华：量化 RAG 智能体一次看完"
+   "title": "AMD AI 学院 8 门课精华：量化 RAG 智能体一次看完",
+   "tags_by_platform": {
+    "modelscope": {
+     "tags": [
+      "AMD GPU激励计划"
+     ],
+     "reason": "只有补了真实 ROCm 跑分、真当 ADP 稿发时才挂；纯笔记总结有偏题风险，不走 ADP 就拿掉这个标签"
+    },
+    "juejin": {
+     "tags": [
+      "人工智能",
+      "后端"
+     ],
+     "reason": "内容是 LLM 量化/RAG/智能体，按内容定"
+    },
+    "csdn": {
+     "tags": [],
+     "reason": "无可参加的活动，纯发帖，不加活动标签"
+    },
+    "infoq": {
+     "tags": [
+      "月更"
+     ],
+     "reason": "11 月更文挑战赛，截止 2026-11-30"
+    },
+    "skillhub": {
+     "tags": [],
+     "reason": "SkillHub 只收 Skill 投稿，不收文章；本矩阵只有 cuda-rocm-judge 一个 Skill，已投 PR !72"
+    },
+    "atomgit": {
+     "tags": [],
+     "reason": "要求首发；Allen 定 AtomGit 投非高斯大库，不投此篇"
+    },
+    "zhihu": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "oschina": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "51cto": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "tencent-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "aliyun": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "huawei-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "volcengine": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    }
+   }
   },
   {
    "id": "adp2b-cross-chat-part2",
@@ -139,54 +442,113 @@
    "images": [
     {
      "file": "arch-ours.png",
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/arch-ours.png",
      "part": "二",
-     "status": "needs-upload"
+     "status": "in-hosting"
     },
     {
      "file": "arch-compare.png",
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/arch-compare.png",
      "part": "二",
-     "status": "needs-upload"
+     "status": "in-hosting"
     },
     {
      "file": "kim-error-amp.png",
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/kim-error-amp.png",
      "part": "二",
-     "status": "needs-upload"
+     "status": "in-hosting"
     },
     {
      "file": "nphard-split-mono-v1.png",
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/nphard-split-mono-v1.png",
      "part": "二",
-     "status": "needs-upload"
+     "status": "in-hosting"
     },
     {
      "file": "methods-map-mono-v1.png",
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/methods-map-mono-v1.png",
      "part": "二",
-     "status": "needs-upload"
+     "status": "in-hosting"
     },
     {
      "file": "replay-bars-mono-v1.png",
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/replay-bars-mono-v1.png",
      "part": "二",
-     "status": "needs-upload"
+     "status": "in-hosting"
     },
     {
      "file": "sim-bars-mono-v1.png",
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/sim-bars-mono-v1.png",
      "part": "二",
-     "status": "needs-upload"
+     "status": "in-hosting"
     },
     {
      "file": "ablation-scatter-mono-v1.png",
-     "cdn_url": null,
+     "cdn_url": "https://cdn.jsdelivr.net/gh/ValeriaWong/ImageHosting@main/ablation-scatter-mono-v1.png",
      "part": "二",
-     "status": "needs-upload"
+     "status": "in-hosting"
     }
    ],
-   "status_note": "（二）草稿待定稿，8 张图还没进图床；先发（一）已发，（二）等 Allen 定稿再发"
+   "status_note": "（二）草稿待定稿，8 张图还没进图床；先发（一）已发，（二）等 Allen 定稿再发",
+   "tags_by_platform": {
+    "modelscope": {
+     "tags": [],
+     "reason": "不是 AMD 实践稿，绝不能挂“AMD GPU激励计划”标签；ModelScope 普通帖是否必填话题标签未核实，发布时在编辑器里按内容现选，矩阵里不编一个"
+    },
+    "juejin": {
+     "tags": [
+      "人工智能",
+      "后端"
+     ],
+     "reason": "与（一）同款"
+    },
+    "csdn": {
+     "tags": [],
+     "reason": "无可参加的活动，纯发帖，不加活动标签"
+    },
+    "infoq": {
+     "tags": [
+      "月更"
+     ],
+     "reason": "11 月更文挑战赛，截止 2026-11-30"
+    },
+    "skillhub": {
+     "tags": [],
+     "reason": "SkillHub 只收 Skill 投稿，不收文章；本矩阵只有 cuda-rocm-judge 一个 Skill，已投 PR !72"
+    },
+    "atomgit": {
+     "tags": [],
+     "reason": "要求首发，（一）已在掘金发表；（二）是（一）的续篇，同样不投"
+    },
+    "zhihu": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "oschina": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "51cto": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "tencent-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "aliyun": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "huawei-cloud": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    },
+    "volcengine": {
+     "tags": [],
+     "reason": "第二批纯发帖，无可参加的活动；登录与编辑器地址发之前再核实"
+    }
+   }
   }
  ],
  "honest_limit": "真的一键自动发帖做不到：各平台登录、编辑器、验证码各不相同。每个格子的一键是：打开该平台编辑器 + 文案（标题/正文/标签）已备好可复制。",
@@ -470,6 +832,11 @@
    "tags": []
   }
  ],
- "updated": "2026-11-26T13:37:56+08:00",
- "version": "1.1.1"
+ "updated": "2026-11-26T14:21:14+08:00",
+ "version": "1.2.0",
+ "tag_rule": {
+  "rule": "标签按（文章 × 平台）定（Allen 2026-11-26 定：以后说“可以发了”= 一键矩阵全平台发，前提是每篇在不同平台加该平台参加活动的标签）。每篇文章的 tags_by_platform 覆盖全部 13 个平台：有适用活动的给活动标签，没有的写明确的空列表 + 原因。prepare_post 优先用该文章在该平台的覆盖标签；没有覆盖条目时才沿用平台默认标签，并必须打警告。绝不悄悄沿用平台默认标签——串聊（一）不是 AMD 实践稿，在 ModelScope 绝不能挂“AMD GPU激励计划”。",
+  "set_by": "Allen 2026-11-26 14:18",
+  "updated": "2026-11-26"
+ }
 }
